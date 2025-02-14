@@ -12,6 +12,7 @@ $pskValue = (Get-AzKeyVaultSecret -VaultName $keyVaul -Name $secret).SecretValue
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
 $downloadPath = "C:\Temp\zabbix_agent2.msi"
 $hostname = $env:COMPUTERNAME
+$hostMetadata = $env:OS
 $zabbixServer = "ip_address"
 $listenPort = "10051"
 $tlsPskIdentity = "psk_identity"
@@ -21,7 +22,7 @@ if (!(Test-Path -Path "C:\Temp")) {
 }
 
 Invoke-WebRequest -Uri $zabbixURL -OutFile $downloadPath 
-$installerParams = "/i `"$downloadPath`" SERVER=$zabbixServer SERVERACTIVE=$zabbixServer LISTENPORT=$listenPort TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=$tlsPskIdentity TLSPSKVALUE=$pskValue HOSTNAME=$hostname /qn"
+$installerParams = "/i `"$downloadPath`" SERVER=$zabbixServer SERVERACTIVE=$zabbixServer LISTENPORT=$listenPort TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=$tlsPskIdentity TLSPSKVALUE=$pskValue HOSTNAME=$hostname HOSTMETADATA=$hostMetadata /qn"
 Start-Process -FilePath msiexec.exe -ArgumentList $installerParams -Wait
 
 Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
