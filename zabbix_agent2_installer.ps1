@@ -1,7 +1,11 @@
 # Zabbix Agent 2 - Instalación silenciosa/parametrizada masiva a dispositivos finales con agente en modo activo - Windows/Azure/Intune
 # Zabbix Agent 2 - Silent/parameterized mass installation to end devices with agent in active mode - Windows/Azure/Intune
 
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
+# Remove older versions
+$zabbixIsInstalled = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object { $_.DisplayName -eq "Zabbix Agent 2" }).UninstallString
+if($zabbixIsInstalled) {
+    Start-Process -FilePath $zabbixIsInstalled -ArgumentList "/quiet" -Wait
+}
 
 # Retrieve PSK from Azure
 Connect-AzAccount -Identity
