@@ -5,9 +5,9 @@ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
 
 # Retrieve PSK from Azure
 Connect-AzAccount -Identity
-$keyVaultName = "key_vault_name"
-$secretName = "zabbix_psk"
-$pskValue = (Get-AzKeyVaultSecret -VaultName $keyVaultName -Name $secretName).SecretValueText
+$keyVault = "key_vault_name"
+$secret = "zabbix_secret_name"
+$pskValue = (Get-AzKeyVaultSecret -VaultName $keyVaul -Name $secret).SecretValueText
 
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
 $downloadPath = "C:\Temp\zabbix_agent2.msi"
