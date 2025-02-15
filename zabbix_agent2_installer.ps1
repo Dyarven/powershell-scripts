@@ -8,11 +8,16 @@ if($zabbixIsInstalled) {
 }
 
 # Retrieve PSK from Azure
-Connect-AzAccount -Identity
-$keyVault = "key_vault_name"
-$secret = "zabbix_secret_name"
-$tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVaul -Name $secret).SecretValueText
+$tenantId = "your tenant id"
+$appId = "service principal name"
+$clientSecret = "service principal password"
+$keyVault = "your vault"
+$secret = "name of the zabbix secret"
+$securePassword = ConvertTo-SecureString $clientSecret -AsPlainText -Force
+$credential = New-Object System.Management.Automation.PSCredential ($appId, $securePassword)
+Connect-AzAccount -ServicePrincipal -TenantId $tenantId -Credential $credential | Out-Null
 
+$tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText)
 $tlsPskIdentity = "psk_identity"
 $tlsPskFile = "C:\.KeyVault\zabbix_agent2.psk"
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
