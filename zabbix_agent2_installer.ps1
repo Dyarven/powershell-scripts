@@ -16,8 +16,8 @@ $secret = "name of the zabbix secret"
 $securePassword = ConvertTo-SecureString $clientSecret -AsPlainText -Force
 $credential = New-Object System.Management.Automation.PSCredential ($appId, $securePassword)
 Connect-AzAccount -ServicePrincipal -TenantId $tenantId -Credential $credential | Out-Null
-
 $tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText)
+
 $tlsPskIdentity = "psk_identity"
 $tlsPskFile = "C:\.KeyVault\zabbix_agent2.psk"
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
