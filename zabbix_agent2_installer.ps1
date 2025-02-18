@@ -1,5 +1,6 @@
 # Zabbix Agent 2 - Instalación silenciosa/parametrizada masiva a dispositivos finales con agente en modo activo - Windows/Azure/Intune
 # Zabbix Agent 2 - Silent/parameterized mass installation to end devices with agent in active mode - Windows/Azure/Intune
+
 # Retrieve PSK from Azure
 $tenantId = "your tenant id"
 $appId = "service principal name"
