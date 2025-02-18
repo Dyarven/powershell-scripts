@@ -1,12 +1,14 @@
 # Zabbix Agent 2 - Instalación silenciosa/parametrizada masiva a dispositivos finales con agente en modo activo - Windows/Azure/Intune
 # Zabbix Agent 2 - Silent/parameterized mass installation to end devices with agent in active mode - Windows/Azure/Intune
 
-# Retrieve PSK from Azure
+# Azure Key Vault
 $tenantId = "your tenant id"
 $appId = "service principal name"
 $clientSecret = "service principal password"
 $keyVault = "your vault"
 $secret = "name of the zabbix secret"
+
+# Retrieve PSK from Azure
 try {
     $securePassword = ConvertTo-SecureString $clientSecret -AsPlainText -Force
     $credential = New-Object System.Management.Automation.PSCredential ($appId, $securePassword)
@@ -18,6 +20,7 @@ catch {
     exit 1
 }
 
+# Install parameters
 $tlsPskIdentity = "psk_identity"
 $tlsPskFile = "C:\.KeyVault\zabbix_agent2.psk"
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
