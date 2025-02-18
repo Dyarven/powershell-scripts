@@ -1,2 +1,6 @@
-# if you don't wanna wait until frodo gets to mordor to see your scripts run on clients
-Restart-Service 'IntuneManagementExtension' 
+try {
+    Restart-Service -Name 'IntuneManagementExtension' -ErrorAction Stop
+    Write-Output "Service IntuneManagementExtension restarted."
+} catch {
+    Write-Error "Failed restarting IntuneManagementExtension"
+}
