@@ -48,5 +48,6 @@ Start-Service -Name "Zabbix Agent 2"
 
 # Restrict PSK access to the system service
 icacls $tlsPskFile /inheritance:r /grant "NT SERVICE\Zabbix Agent 2:(R)"
+icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 
 Remove-Item -Path $downloadPath -Force
