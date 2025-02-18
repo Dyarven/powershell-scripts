@@ -7,10 +7,16 @@ $appId = "service principal name"
 $clientSecret = "service principal password"
 $keyVault = "your vault"
 $secret = "name of the zabbix secret"
-$securePassword = ConvertTo-SecureString $clientSecret -AsPlainText -Force
-$credential = New-Object System.Management.Automation.PSCredential ($appId, $securePassword)
-Connect-AzAccount -ServicePrincipal -TenantId $tenantId -Credential $credential | Out-Null
-$tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText)
+try {
+    $securePassword = ConvertTo-SecureString $clientSecret -AsPlainText -Force
+    $credential = New-Object System.Management.Automation.PSCredential ($appId, $securePassword)
+    Connect-AzAccount -ServicePrincipal -TenantId $tenantId -Credential $credential -ErrorAction Stop | Out-Null
+    $tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText -ErrorAction Stop)
+}
+catch {
+    Write-Error "Azure Authentication Failed: $_"
+    exit 1
+}
 
 $tlsPskIdentity = "psk_identity"
 $tlsPskFile = "C:\.KeyVault\zabbix_agent2.psk"
