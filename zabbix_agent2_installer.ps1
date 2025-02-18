@@ -19,7 +19,7 @@ Connect-AzAccount -ServicePrincipal -TenantId $tenantId -Credential $credential 
 $tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText)
 
 $tlsPskIdentity = "psk_identity"
-$tlsPskFile = "C:\.ZabbixKeyVault\zabbix_agent2.psk"
+$tlsPskFile = "C:\.KeyVault\zabbix_agent2.psk"
 $zabbixURL = "https://cdn.zabbix.com/zabbix/binaries/stable/specify_version/specify_version/zabbix_agent2-specify_version-windows-amd64-openssl.msi"
 $downloadPath = "C:\Temp\zabbix_agent2.msi"
 $hostname = $env:COMPUTERNAME
@@ -29,7 +29,7 @@ $listenPort = "10051"
 
 # Adds the PSK if it's not already installed:
 if (!(Test-Path -Path $tlsPskFile)) {
-    New-Item -Path "C:\.ZabbixKeyVault\" -ItemType Directory | Out-Null
+    New-Item -Path "C:\.KeyVault\" -ItemType Directory | Out-Null
         $tlsPskValue | Set-Content -Path $tlsPskFile -Encoding Ascii
 }
 
