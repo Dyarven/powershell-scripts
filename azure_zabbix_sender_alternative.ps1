@@ -2,6 +2,7 @@
 
 # No need for it with zabbix_sender
 Set-Service -Name "Zabbix Agent 2" -StartupType Manual
+Stop-Service -Name "Zabbix Agent 2"
 
 # Scheduled task
 $taskName = "send Zabbix Agent 2 data to Azure"
