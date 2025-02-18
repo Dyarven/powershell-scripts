@@ -14,7 +14,7 @@ try {
     $tlsPskValue = (Get-AzKeyVaultSecret -VaultName $keyVault -Name $secret -AsPlainText -ErrorAction Stop)
 }
 catch {
-    Write-Error "Azure Authentication Failed: $_"
+    Write-Error "Authentication Failed: $_"
     exit 1
 }
 
