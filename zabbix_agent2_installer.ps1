@@ -40,7 +40,7 @@ if (!(Test-Path -Path "C:\Temp")) {
 
 # Install
 Invoke-WebRequest -Uri $zabbixURL -OutFile $downloadPath 
-$installerParams = "/i `"$downloadPath`" SERVER=$zabbixServer SERVERACTIVE=$zabbixServer LISTENPORT=$listenPort TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=$tlsPskIdentity TLSPSKFILE=$tlsPskFile HOSTNAME=$hostname HOSTMETADATA=$hostMetadata /qn"
+$installerParams = "/l*v C:\Temp\zabbix_agent2.log /i `"$downloadPath`" SERVER=$zabbixServer SERVERACTIVE=$zabbixServer LISTENPORT=$listenPort TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=$tlsPskIdentity TLSPSKFILE=$tlsPskFile HOSTNAME=$hostname HOSTMETADATA=$hostMetadata /qn"
 Start-Process -FilePath msiexec.exe -ArgumentList $installerParams -Wait
 
 Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
