@@ -1,12 +1,5 @@
 # Zabbix Agent 2 - Instalación silenciosa/parametrizada masiva a dispositivos finales con agente en modo activo - Windows/Azure/Intune
 # Zabbix Agent 2 - Silent/parameterized mass installation to end devices with agent in active mode - Windows/Azure/Intune
-
-# Remove older versions
-$zabbixIsInstalled = Get-Package -Name "Zabbix Agent 2 (64-bit)" -ErrorAction SilentlyContinue
-if($zabbixIsInstalled) {
-    Uninstall-Package -Name "Zabbix Agent 2 (64-bit)" -Force
-}
-
 # Retrieve PSK from Azure
 $tenantId = "your tenant id"
 $appId = "service principal name"
@@ -26,6 +19,13 @@ $hostname = $env:COMPUTERNAME
 $hostMetadata = $env:OS
 $zabbixServer = "ip_address"
 $listenPort = "10051"
+
+# Remove older versions
+$zabbixIsInstalled = Get-Package -Name "Zabbix Agent 2 (64-bit)" -ErrorAction SilentlyContinue
+if($zabbixIsInstalled) {
+    Uninstall-Package -Name "Zabbix Agent 2 (64-bit)" -Force
+    icacls $tlsPskFile /inheritance:e
+}
 
 # Adds the PSK if it's not already installed:
 if (!(Test-Path -Path $tlsPskFile)) {
