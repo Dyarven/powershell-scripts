@@ -10,7 +10,7 @@ $taskstatus = Get-ScheduledTask | Where-Object { $_.TaskName -eq $taskName }
 
 $zabbixSenderPath = "C:\Program Files\Zabbix Agent 2\zabbix_sender.exe"
 $zabbixConfigPath = "C:\Program Files\Zabbix Agent 2\zabbix_agent2.conf"
-$zabbixSenderArgs = "-c `"$zabbixConfigPath`" -r -t 0"
+$zabbixSenderArgs = "-c `"$zabbixConfigPath`" -r -t 10"
 
 if (!$taskstatus) {
     $STaction  = New-ScheduledTaskAction -Execute $zabbixSenderPath -Argument $zabbixSenderArgs
