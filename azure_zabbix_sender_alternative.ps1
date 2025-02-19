@@ -8,7 +8,7 @@ Stop-Service -Name "Zabbix Agent 2"
 $taskName = "send Zabbix Agent 2 data to Azure"
 $taskstatus = Get-ScheduledTask | Where-Object { $_.TaskName -eq $taskName }
 
-$zabbixSenderPath = "C:\Program Files\Zabbix Agent 2\bin\zabbix_sender.exe"
+$zabbixSenderPath = "C:\Program Files\Zabbix Agent 2\zabbix_sender.exe"
 $zabbixConfigPath = "C:\Program Files\Zabbix Agent 2\zabbix_agent2.conf"
 $zabbixSenderArgs = "-c `"$zabbixConfigPath`" -r -t 0"
 
