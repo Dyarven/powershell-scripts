@@ -1,7 +1,7 @@
 # Alternative way to send data to azure with a scheduled task to reduce load and data transfer:
 # Script is unfinished since I needed autoregistration which is unsupported for zabbix_sender.
 
-# No need for it with zabbix_sender
+# Doesn't need the service running
 Set-Service -Name "Zabbix Agent 2" -StartupType Manual
 Stop-Service -Name "Zabbix Agent 2"
 
