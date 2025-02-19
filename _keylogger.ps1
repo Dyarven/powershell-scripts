@@ -6,7 +6,7 @@ function Start-KeyLogger {
         [string]$Path = "C:\Temp\Inputs.log"
     )
 
-    if (-not (Test-Path "C:\Temp")) {
+    if (!(Test-Path "C:\Temp")) {
         New-Item -Path "C:\Temp" -ItemType Directory -Force | Out-Null
     }
 
