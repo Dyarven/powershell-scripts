@@ -60,3 +60,34 @@ icacls $tlsPskFile /inheritance:r /grant "NT SERVICE\Zabbix Agent 2:(R)"
 icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 
 Remove-Item -Path $downloadPath -Force
+
+# Uncomment this section if you want to run the service with a scheduled task instead, to reduce load and data sent:
+<#
+# Set the service to manual and stop it
+Set-Service -Name "Zabbix Agent 2" -StartupType Manual
+Stop-Service -Name "Zabbix Agent 2"
+
+# Define and configure scheduled tasks for the zabbix agent 2 service
+$startTaskName = "Start Zabbix Agent 2"
+$stopTaskName = "Stop Zabbix Agent 2"
+
+$startTaskStatus = Get-ScheduledTask | Where-Object { $_.TaskName -eq $startTaskName }
+if (!$startTaskStatus) {
+    $STaction  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-Command Start-Service -Name 'Zabbix Agent 2'"
+    $STtrigger = New-ScheduledTaskTrigger -Weekly -At 11:00 -DaysOfWeek Monday, Wednesday, Friday # hora do café
+    $STSet     = New-ScheduledTaskSettingsSet
+    $STuser    = New-ScheduledTaskPrincipal -UserID "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+
+    Register-ScheduledTask -TaskName $startTaskName -TaskPath "\" -Action $STaction -Settings $STSet -Trigger $STtrigger -Principal $STuser
+}
+
+$stopTaskStatus = Get-ScheduledTask | Where-Object { $_.TaskName -eq $stopTaskName }
+if (!$stopTaskStatus) {
+    $STaction  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-Command Stop-Service -Name 'Zabbix Agent 2'"
+    $STtrigger = New-ScheduledTaskTrigger -Weekly -At 11:30 -DaysOfWeek Monday, Wednesday, Friday # xa tomaron o café, esperemos
+    $STSet     = New-ScheduledTaskSettingsSet
+    $STuser    = New-ScheduledTaskPrincipal -UserID "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+
+    Register-ScheduledTask -TaskName $stopTaskName -TaskPath "\" -Action $STaction -Settings $STSet -Trigger $STtrigger -Principal $STuser
+}
+#>
