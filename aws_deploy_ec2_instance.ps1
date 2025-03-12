@@ -1,3 +1,4 @@
+# test script
 # requires AWSPowerShell module and asumes aws credentials are already configured
 
 # params
