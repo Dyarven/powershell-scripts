@@ -52,17 +52,19 @@ Invoke-WebRequest -Uri $zabbixURL -OutFile $downloadPath
 $installerParams = "/l*v C:\Temp\zabbix_agent2.log /i `"$downloadPath`" SERVER=$zabbixServer SERVERACTIVE=$zabbixServer LISTENPORT=$listenPort TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=$tlsPskIdentity TLSPSKFILE=$tlsPskFile HOSTNAME=$hostname HOSTMETADATA=$hostMetadata /qn"
 Start-Process -FilePath msiexec.exe -ArgumentList $installerParams -Wait
 
-Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
-Start-Service -Name "Zabbix Agent 2"
-
 # Restrict PSK access to the system service
 icacls $tlsPskFile /inheritance:r /grant "NT SERVICE\Zabbix Agent 2:(R)"
 icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 
 Remove-Item -Path $downloadPath -Force
 
-# Uncomment this section if you want to run the service with a scheduled task instead, to reduce load and data sent:
+###### Uncomment this section to run as a service 24/7 ########
 <#
+Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
+Start-Service -Name "Zabbix Agent 2"
+#>
+############### and comment everything below: #################
+
 # Set the service to manual and stop it
 Set-Service -Name "Zabbix Agent 2" -StartupType Manual
 Stop-Service -Name "Zabbix Agent 2"
@@ -90,4 +92,3 @@ if (!$stopTaskStatus) {
 
     Register-ScheduledTask -TaskName $stopTaskName -TaskPath "\" -Action $STaction -Settings $STSet -Trigger $STtrigger -Principal $STuser
 }
-#>
