@@ -58,7 +58,7 @@ icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 
 Remove-Item -Path $downloadPath -Force
 
-# Give Zabbix access to the event viewer to audit logons
+# Give Zabbix access to the event viewer to audit logons, using GUID didn't work (?) so check language and do it name based
 $group = if (Get-LocalGroup -Name "Event Log Readers" -ErrorAction SilentlyContinue) {
     "Event Log Readers"
 } elseif (Get-LocalGroup -Name "Lectores del registro de eventos" -ErrorAction SilentlyContinue) {
