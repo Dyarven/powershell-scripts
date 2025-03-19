@@ -58,6 +58,14 @@ icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 
 Remove-Item -Path $downloadPath -Force
 
+# Give Zabbix access to the event viewer to audit logons
+$group = if (Get-LocalGroup -Name "Event Log Readers" -ErrorAction SilentlyContinue) {
+    "Event Log Readers"
+} elseif (Get-LocalGroup -Name "Lectores del registro de eventos" -ErrorAction SilentlyContinue) {
+    "Lectores del registro de eventos"
+}
+net localgroup $group "NT SERVICE\Zabbix Agent 2" /add
+
 ###### Uncomment this section to run as a service 24/7 ########
 <#
 Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
