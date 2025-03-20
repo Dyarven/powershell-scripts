@@ -59,10 +59,22 @@ icacls $tlsPskFile /inheritance:r /grant "NT AUTHORITY\SYSTEM:(F)"
 Remove-Item -Path $downloadPath -Force
 
 # Give Zabbix access to the event viewer to audit logons, using GUID didn't work (?) so check language and do it name based instead
-if (Get-LocalGroup -Name "Event Log Readers" -ErrorAction SilentlyContinue) {
-    net localgroup "Event Log Readers" "NT SERVICE\Zabbix Agent 2" /add
+if (Get-LocalGroup "Event Log Readers" -ErrorAction SilentlyContinue) {
+    $english = net localgroup "Event Log Readers" | Select-String "NT SERVICE\Zabbix Agent 2" -Quiet
 } else {
-    net localgroup "Lectores del registro de eventos" "NT SERVICE\Zabbix Agent 2" /add
+    $english = $false
+}
+if (Get-LocalGroup "Lectores del registro de eventos" -ErrorAction SilentlyContinue) {
+    $spanish = net localgroup "Lectores del registro de eventos" | Select-String "NT SERVICE\Zabbix Agent 2" -Quiet
+} else {
+    $spanish = $false
+}
+if (!($english -or $spanish)) {
+    if (Get-LocalGroup "Event Log Readers" -ErrorAction SilentlyContinue) {
+        net localgroup "Event Log Readers" "NT SERVICE\Zabbix Agent 2" /add
+    } elseif (Get-LocalGroup "Lectores del registro de eventos" -ErrorAction SilentlyContinue) {
+        net localgroup "Lectores del registro de eventos" "NT SERVICE\Zabbix Agent 2" /add
+    }
 }
 
 ###### Uncomment this section to run as a service 24/7 ########
