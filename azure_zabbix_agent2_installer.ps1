@@ -65,9 +65,8 @@ Start-Service -Name "Zabbix Agent 2"
 #>
 ############### and comment everything below: #################
 
-# Set the service to manual and stop it
+# Set the service to manual
 Set-Service -Name "Zabbix Agent 2" -StartupType Manual
-Stop-Service -Name "Zabbix Agent 2"
 
 # Define and configure scheduled tasks for the zabbix agent 2 service
 $startTaskName = "Start Zabbix Agent 2"
